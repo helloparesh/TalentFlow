@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+
+  :where(a:any-link, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid #4f46e5;
+    outline-offset: 2px;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+}
+
+/* Visually hidden utility (accessible to screen readers, visible on focus for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background: #1e293b;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Native <dialog> modal backdrop & scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-block-size: min(90dvh, 48rem);
+  inline-size: min(94dvw, 42rem);
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 0;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 25px 50px -12px rgb(15 23 42 / 0.25);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(15 23 42 / 0.55);
+  backdrop-filter: blur(3px);
+}
+
+/* Post-interaction form validation (:user-invalid / :user-valid) */
+.tf-input:user-invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.tf-input:user-valid {
+  border-color: #16a34a;
+}
+
+/* Responsive accessible data table container */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(640px, 76dvh);
+  container-type: inline-size;
+}
+
+.tf-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tf-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #f8fafc;
+}
+
+@container (width < 680px) {
+  .tf-table,
+  .tf-table thead,
+  .tf-table tbody,
+  .tf-table tr,
+  .tf-table th,
+  .tf-table td {
+    display: block;
+  }
+
+  .tf-table thead {
+    display: none;
+  }
+
+  .tf-table tr {
+    margin-block-end: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    background: #ffffff;
+  }
+
+  .tf-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: #475569;
+  }
+}
